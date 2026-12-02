@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:olea_mobprog/constants.dart';
 import 'package:olea_mobprog/screens/newsfeed_screen.dart';
+import 'package:olea_mobprog/screens/notification_screen.dart';
 import 'package:olea_mobprog/widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -15,16 +16,21 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
+  // Enhancement 2: one title per tab
+  final List<String> _titles = [kAppName, 'Notifications', 'Profile', 'Menu'];
+
   @override
   Widget build(BuildContext context) {
+    final bool isHome = _selectedIndex == 0;
+
     return Scaffold(
       appBar: AppBar(
         shadowColor: fbTextColorWhite,
         elevation: 2,
         title: CustomText(
-          text: 'Facebook',
+          text: _titles[_selectedIndex],
           fontSize: ScreenUtil().setSp(25),
-          color: fbPrimary,
+          color: isHome ? fbPrimary : Colors.black,
           fontFamily: 'Klavika',
           fontWeight: FontWeight(700),
         ),
@@ -33,7 +39,9 @@ class _HomeScreenState extends State<HomeScreen> {
         controller: _pageController,
         children: const <Widget>[
           NewsfeedScreen(),
-          Center(child: Text('Notifications')),
+          NotificationScreen(),
+          Center(child: Text('Profile')),
+          Center(child: Text('Menu')),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -42,15 +50,16 @@ class _HomeScreenState extends State<HomeScreen> {
         },
       ),
       bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
         showUnselectedLabels: false,
         showSelectedLabels: false,
         onTap: _onTappedBar,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
-            icon: Icon(Icons.notifications),
-            label: 'Notifications',
-          ),
+              icon: Icon(Icons.notifications), label: 'Notifications'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+          BottomNavigationBarItem(icon: Icon(Icons.menu), label: 'Menu'),
         ],
         selectedItemColor: fbPrimary,
         currentIndex: _selectedIndex,
