@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:olea_mobprog/constants.dart';
 import 'package:olea_mobprog/screens/newsfeed_screen.dart';
 import 'package:olea_mobprog/screens/notification_screen.dart';
+import 'package:olea_mobprog/screens/profile_screen.dart';
 import 'package:olea_mobprog/widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -16,8 +17,12 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
-  // Enhancement 2: one title per tab
-  final List<String> _titles = [kAppName, 'Notifications', 'Profile', 'Menu'];
+  final List<String> _titles = [
+    kAppName,
+    'Notifications',
+    kProfileName,
+    'Menu',
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsfeedScreen(),
           NotificationScreen(),
-          Center(child: Text('Profile')),
+          ProfileScreen(),
           Center(child: Text('Menu')),
         ],
         onPageChanged: (page) {

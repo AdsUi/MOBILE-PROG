@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:olea_mobprog/widgets/notification.dart';
+import 'package:olea_mobprog/widgets/custom_info.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -29,10 +29,15 @@ class _NotificationScreenState extends State<NotificationScreen> {
   ];
 
   late final List<Map<String, String>> notifications = List.generate(20, (i) {
+    final name = _names[i % _names.length];
     return {
-      'name': _names[i % _names.length],
+      'name': name,
       'post': _posts[i % _posts.length],
       'description': _actions[i % _actions.length],
+      // every 3rd one has no avatar -> fallback icon
+      'avatar': i % 3 == 0
+          ? ''
+          : 'https://api.dicebear.com/9.x/avataaars/png?seed=${Uri.encodeComponent(name)}',
     };
   });
 
@@ -47,10 +52,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
           final item = notifications[index];
           return Column(
             children: [
-              NotificationWidget(
+              CustomInfo(
                 name: item['name']!,
-                post: item['post']!,
+                post: 'Post: ${item['post']}',
                 description: item['description']!,
+                avatarImage: item['avatar'],
               ),
               const Divider(),
             ],

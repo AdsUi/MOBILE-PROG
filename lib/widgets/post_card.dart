@@ -3,29 +3,35 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:olea_mobprog/constants.dart';
 import 'package:olea_mobprog/widgets/custom_text.dart';
 
-class NewsfeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
   final int? numOfLikes;
   final bool? hasImage;
-  final String imageAsset;
-  final String? avatarAsset;
+  final String? postImage;
+  final String? avatarImage;
 
-  const NewsfeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
     required this.date,
     this.numOfLikes,
     this.hasImage,
-    this.imageAsset = 'assets/images/iron_man.jpg',
-    this.avatarAsset,
+    this.postImage,
+    this.avatarImage,
   });
+
+  static const String _defaultImage = 'assets/images/iron_man.jpg';
 
   @override
   Widget build(BuildContext context) {
     final pad = ScreenUtil().setSp(10);
+    final avatarProvider = resolveImage(avatarImage);
+    final img = postImage?.trim() ?? '';
+    final bool showImage = hasImage == true || img.isNotEmpty;
+    final imageProvider = resolveImage(img.isNotEmpty ? img : _defaultImage);
 
     return Card(
       margin: EdgeInsets.all(pad),
@@ -34,15 +40,15 @@ class NewsfeedCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Header: avatar, name, date
             Row(
               children: [
                 CircleAvatar(
                   radius: ScreenUtil().setSp(20),
                   backgroundColor: fbPrimary,
-                  backgroundImage:
-                      avatarAsset != null ? AssetImage(avatarAsset!) : null,
-                  child: avatarAsset == null
+                  backgroundImage: avatarProvider,
+                  onBackgroundImageError:
+                      avatarProvider != null ? (_, __) {} : null,
+                  child: avatarProvider == null
                       ? CustomText(
                           text: userName.isNotEmpty ? userName[0] : '?',
                           fontSize: ScreenUtil().setSp(16),
@@ -70,11 +76,9 @@ class NewsfeedCard extends StatelessWidget {
                             color: Colors.grey,
                           ),
                           SizedBox(width: ScreenUtil().setWidth(3)),
-                          Icon(
-                            Icons.public,
-                            color: Colors.grey,
-                            size: ScreenUtil().setSp(15),
-                          ),
+                          Icon(Icons.public,
+                              color: Colors.grey,
+                              size: ScreenUtil().setSp(15)),
                         ],
                       ),
                     ],
@@ -84,21 +88,17 @@ class NewsfeedCard extends StatelessWidget {
               ],
             ),
             SizedBox(height: ScreenUtil().setHeight(8)),
-
-            // Post content
             CustomText(
               text: postContent,
               fontSize: ScreenUtil().setSp(12),
               color: Colors.black,
             ),
             SizedBox(height: ScreenUtil().setHeight(8)),
-
-            // Post image, only when hasImage is true
-            if (hasImage == true) ...[
+            if (showImage && imageProvider != null) ...[
               ClipRRect(
                 borderRadius: BorderRadius.circular(ScreenUtil().setSp(8)),
-                child: Image.asset(
-                  imageAsset,
+                child: Image(
+                  image: imageProvider,
                   width: double.infinity,
                   height: ScreenUtil().setHeight(250),
                   fit: BoxFit.cover,
@@ -113,8 +113,6 @@ class NewsfeedCard extends StatelessWidget {
               ),
               SizedBox(height: ScreenUtil().setHeight(8)),
             ],
-
-            // Number of likes
             Row(
               children: [
                 Icon(Icons.thumb_up,
@@ -128,31 +126,21 @@ class NewsfeedCard extends StatelessWidget {
               ],
             ),
             const Divider(),
-
-            // Like / Comment / Share buttons
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 _ActionButton(
-                  icon: Icons.thumb_up_alt_outlined,
-                  label: 'Like',
-                  onTap: () {},
-                ),
+                    icon: Icons.thumb_up_alt_outlined,
+                    label: 'Like',
+                    onTap: () {}),
                 _ActionButton(
-                  icon: Icons.chat_bubble_outline,
-                  label: 'Comment',
-                  onTap: () {},
-                ),
-                _ActionButton(
-                  icon: Icons.redo,
-                  label: 'Share',
-                  onTap: () {},
-                ),
+                    icon: Icons.chat_bubble_outline,
+                    label: 'Comment',
+                    onTap: () {}),
+                _ActionButton(icon: Icons.redo, label: 'Share', onTap: () {}),
               ],
             ),
             const Divider(),
-
-            // Write a comment box
             Row(
               children: [
                 CircleAvatar(
@@ -195,17 +183,12 @@ class NewsfeedCard extends StatelessWidget {
   }
 }
 
-// Reusable widget-based button (icon + label)
 class _ActionButton extends StatelessWidget {
   final IconData icon;
   final String label;
   final VoidCallback? onTap;
 
-  const _ActionButton({
-    required this.icon,
-    required this.label,
-    this.onTap,
-  });
+  const _ActionButton({required this.icon, required this.label, this.onTap});
 
   @override
   Widget build(BuildContext context) {
