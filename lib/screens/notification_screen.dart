@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:olea_mobprog/constants.dart';
 import 'package:olea_mobprog/widgets/custom_info.dart';
 
 class NotificationScreen extends StatefulWidget {
@@ -28,16 +29,25 @@ class _NotificationScreenState extends State<NotificationScreen> {
     'Mentioned you in a comment',
   ];
 
-  late final List<Map<String, String>> notifications = List.generate(20, (i) {
+  final List<String> _dates = [
+    'December 2024', 'November 2024', 'October 2024',
+    'September 2024', 'August 2024',
+  ];
+
+  late final List<Map<String, dynamic>> notifications = List.generate(20, (i) {
     final name = _names[i % _names.length];
     return {
       'name': name,
       'post': _posts[i % _posts.length],
       'description': _actions[i % _actions.length],
-      // every 3rd one has no avatar -> fallback icon
-      'avatar': i % 3 == 0
+      'date': _dates[i % _dates.length],
+      'likes': (i * 37) % 500,
+      // every 4th has no avatar -> person icon fallback
+      'avatar': i % 4 == 3
           ? ''
           : 'https://api.dicebear.com/9.x/avataaars/png?seed=${Uri.encodeComponent(name)}',
+      // every 3rd has no post image -> detail screen shows no photo
+      'image': i % 3 == 0 ? '' : photoAt(i),
     };
   });
 
@@ -53,10 +63,13 @@ class _NotificationScreenState extends State<NotificationScreen> {
           return Column(
             children: [
               CustomInfo(
-                name: item['name']!,
-                post: 'Post: ${item['post']}',
-                description: item['description']!,
-                avatarImage: item['avatar'],
+                name: item['name'] as String,
+                post: item['post'] as String,
+                description: item['description'] as String,
+                date: item['date'] as String,
+                numOfLikes: item['likes'] as int,
+                avatarImage: item['avatar'] as String,
+                imageUrl: item['image'] as String,
               ),
               const Divider(),
             ],

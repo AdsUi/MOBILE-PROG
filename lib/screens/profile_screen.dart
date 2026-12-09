@@ -63,12 +63,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           radius: ScreenUtil().setWidth(50),
                           backgroundColor: Colors.grey[300],
                           backgroundImage: avatarProvider,
-                          onBackgroundImageError:
-                              avatarProvider != null ? (_, __) {} : null,
+                          onBackgroundImageError: avatarProvider != null
+                              ? (_, __) {}
+                              : null,
                           child: avatarProvider == null
-                              ? Icon(Icons.person,
+                              ? Icon(
+                                  Icons.person,
                                   size: ScreenUtil().setWidth(50),
-                                  color: Colors.grey)
+                                  color: Colors.grey,
+                                )
                               : null,
                         ),
                         Positioned(
@@ -77,8 +80,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           child: CircleAvatar(
                             radius: 15,
                             backgroundColor: Colors.grey[300],
-                            child: const Icon(Icons.camera_alt,
-                                size: 16, color: Colors.black),
+                            child: const Icon(
+                              Icons.camera_alt,
+                              size: 16,
+                              color: Colors.black,
+                            ),
                           ),
                         ),
                       ],
@@ -89,7 +95,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               SizedBox(height: ScreenUtil().setHeight(55)),
               Padding(
                 padding: EdgeInsets.symmetric(
-                    horizontal: ScreenUtil().setWidth(20)),
+                  horizontal: ScreenUtil().setWidth(20),
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -116,8 +123,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           fontWeight: FontWeight.w100,
                         ),
                         SizedBox(width: ScreenUtil().setWidth(5)),
-                        Icon(Icons.circle,
-                            size: ScreenUtil().setSp(5), color: Colors.grey),
+                        Icon(
+                          Icons.circle,
+                          size: ScreenUtil().setSp(5),
+                          color: Colors.grey,
+                        ),
                         SizedBox(width: ScreenUtil().setWidth(5)),
                         CustomText(
                           text: kProfileFollowing,
@@ -159,21 +169,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 tabs: [
                   Tab(
                     child: CustomText(
-                        text: 'Posts',
-                        fontSize: ScreenUtil().setSp(15),
-                        color: Colors.black),
+                      text: 'Posts',
+                      fontSize: ScreenUtil().setSp(15),
+                      color: Colors.black,
+                    ),
                   ),
                   Tab(
                     child: CustomText(
-                        text: 'About',
-                        fontSize: ScreenUtil().setSp(15),
-                        color: Colors.black),
+                      text: 'About',
+                      fontSize: ScreenUtil().setSp(15),
+                      color: Colors.black,
+                    ),
                   ),
                   Tab(
                     child: CustomText(
-                        text: 'Photos',
-                        fontSize: ScreenUtil().setSp(15),
-                        color: Colors.black),
+                      text: 'Photos',
+                      fontSize: ScreenUtil().setSp(15),
+                      color: Colors.black,
+                    ),
                   ),
                 ],
               ),
@@ -221,7 +234,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  // Enhancement 4: About tab
+  // Enhancement 4: About tab (atProfiles: true -> tapping does not open DetailScreen)
   Widget _about() {
     return const Column(
       children: [
@@ -230,24 +243,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
           post: 'Student and mobile app developer',
           description: 'Learning Flutter',
           icon: Icons.work,
+          atProfiles: true,
         ),
         CustomInfo(
           name: 'Education',
           post: 'Studies at National University',
           description: 'Bachelor of Science in Information Technology',
           icon: Icons.school,
+          atProfiles: true,
         ),
         CustomInfo(
           name: 'Lives in',
           post: 'Quezon City',
           description: 'Philippines',
           icon: Icons.home,
+          atProfiles: true,
         ),
         CustomInfo(
           name: 'Hobbies',
           post: 'Gaming, music and coding',
           description: 'Add your own hobbies',
           icon: Icons.favorite,
+          atProfiles: true,
         ),
       ],
     );
